@@ -1,0 +1,15 @@
+Options -Indexes
+<FilesMatch "^(config(\.sample)?\.php|.*\.(sql|md|sqlite|log|yml)|\.git.*)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "same-origin"
+</IfModule>
+
+# After your SSL certificate is active, remove the # from these lines to force HTTPS.
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
